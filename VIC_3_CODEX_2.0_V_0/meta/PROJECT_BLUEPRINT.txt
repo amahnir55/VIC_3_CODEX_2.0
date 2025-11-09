@@ -1,0 +1,162 @@
+﻿==============================
+VICTORIA 3 – CODEX 2.0 BLUEPRINT
+================================
+
+Author: Andre Mahnir
+Repository: [https://github.com/amahnir55/VIC_3_CODEX_2.0](https://github.com/amahnir55/VIC_3_CODEX_2.0)
+Base Source: Victoria3-Codex-Universal
+Date: 2025-11-07
+Purpose: Full modernization, optimization, and self-learning diagnostic system for Victoria 3 mods.
+
+---
+
+## 1️⃣  PRIMARY OBJECTIVE
+
+Create a faster, lighter Codex derived from Victoria3-Codex-Universal by:
+• Removing redundant version files (identical hashes).
+• Introducing a hybrid dual-layer structure:
+– /semanticmap_raw → human-readable originals.
+– /semanticmap_gpt → tokenized GPT-optimized layer.
+• Adding adaptive self-learning diagnostics to track mod-fix outcomes.
+• Preserving full documentation and rollback capability.
+
+---
+
+## 2️⃣  FOLDER STRUCTURE OVERVIEW
+
+/meta/
+│
+├── CHANGE_HISTORY/       → per-mod or per-session changelogs
+├── ADAPTIVE_LOGS/        → Codex self-learning subsystem
+├── scripts/              → cleaners, diff tools, rebuilders
+└── GPT_INSTRUCTIONS.md   → permanent rulebook for GPT behavior
+
+/semanticmap_raw/         → readable base files (by version)
+/semanticmap_gpt/         → compressed tokenized mirrors
+/archive/                 → static legacy data safely stored
+
+---
+
+## 3️⃣  FILE-LEVEL INSTRUCTION SUMMARY
+
+• CHANGE_HISTORY/changelog_vX.Y.Z.md
+Tracks every in-mod edit: what changed, reason, error codes fixed.
+Prefer this over inline comments for readability.
+
+• ADAPTIVE_LOGS/GPT_FIX_LOG.txt
+Append-only list of GPT-optimized short entries describing each fix batch.
+Example:
+=== FIX_SESSION_2025-11-07_01 ===
+ai_chance>ai_will_do | ok | 12 files | 1.11.0
+infamy_threshold | ok | new=5.0 | balance++
+journal_scope | fail | duplicate key persists
+#END
+
+• ADAPTIVE_LOGS/GPT_FEEDBACK_LOG.txt
+Human-language notes after testing (side effects, stability, balance).
+
+• ADAPTIVE_LOGS/adaptive_template.md
+Describes how GPT should parse, merge, and consolidate the above logs.
+
+• GPT_INSTRUCTIONS.md
+Master behavior file for GPT:
+
+1. Always produce CHANGE_HISTORY entries when editing mods.
+2. After each session, output GPT_FIX_LOG lines (remind user to paste).
+3. When user reports results, request FEEDBACK_LOG update.
+4. Never overwrite existing logs—append only.
+5. Compress/archive logs >5000 lines.
+6. Cross-reference CHANGE_HISTORY with adaptive logs for confirmed fixes.
+
+---
+
+## 4️⃣  ADAPTIVE DIAGNOSTICS LOOP
+
+1. User uploads error.log from Victoria 3.
+2. GPT analyzes and applies fixes based on Codex 2.0 rules.
+3. GPT outputs:
+   • Updated mod files
+   • CHANGE_HISTORY entries
+   • GPT_FIX_LOG block → user pastes manually
+4. User tests mod → records notes in GPT_FEEDBACK_LOG.
+5. Next cycle: new error.log uploaded → GPT compares with previous logs.
+   – If error vanished → mark fix as confirmed.
+   – If error persists/new error → mark failed or side-effect.
+6. Periodic consolidation → confirmed_fixes.json / failed_fixes.json updated.
+7. System evolves accuracy over time.
+
+---
+
+## 5️⃣  CLEANUP & PERFORMANCE IMPROVEMENT SYSTEM
+
+• Script: scripts/codex_cleaner.sh
+– Compare hashes across versions.
+– Replace duplicates with:
+# LINKED_TO: ../v1.11.0/path/to/file.txt
+– Archive identical files to /archive/static_legacy/
+– Log results in /meta/checksum_log.txt
+• Expected size reduction: 30-60 %
+• Expected speed increase: 2-3 ×
+
+---
+
+## 6️⃣  AUTOMATED REPORTS
+
+• META_CHANGE_MANIFEST.md – explains the Codex 2.0 rebuild.
+• change_manifest.json – machine-readable summary:
+{
+"version":"2.0",
+"files_removed":841,
+"files_linked":329,
+"files_retained":214,
+"reduction_percent":58.3
+}
+
+---
+
+## 7️⃣  USER WORKFLOW SUMMARY
+
+1. Upload mod + error.log
+2. GPT analyzes → outputs:
+   a. Updated mod files
+   b. CHANGE_HISTORY block
+   c. GPT_FIX_LOG lines (reminder to paste)
+3. User tests & records results → FEEDBACK_LOG
+4. Later: upload logs back to GPT for consolidation → Codex learns.
+
+---
+
+## 8️⃣  GPT OUTPUT PROTOCOL (PERSISTENT)
+
+Each modernization run must produce **three outputs**:
+
+[1]  MODIFICATION OUTPUT
+– Modernized files with versioned comments or changelog updates.
+
+[2]  FIX LOG OUTPUT
+– 30–100 lines of compact GPT-optimized text for GPT_FIX_LOG.txt.
+– Always remind user: “Paste the following block into GPT_FIX_LOG.txt.”
+
+[3]  SUMMARY REPORT (optional)
+– Short overview of success/fail rate, new errors detected, performance gain.
+
+---
+
+## 9️⃣  FUTURE IMPROVEMENT IDEAS
+
+• Auto-hash diffing for instant redundancy detection.
+• Integration of checksum cache for faster semantic mapping.
+• Tag-based prioritization for common error patterns.
+• Eventual full self-learning “Codex 3.0” where GPT merges new patterns automatically.
+
+---
+
+## 10️⃣  BACKUP & VERSION CONTROL
+
+• Commit this file and all /meta/ logs into Git regularly.
+• Keep Victoria3-Codex-Universal untouched as historical baseline.
+• Use VIC_3_CODEX_2.0 for all new optimizations and AI-learning tasks.
+
+---
+
+## END OF DOCUMENT

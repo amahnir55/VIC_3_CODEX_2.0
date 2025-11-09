@@ -1,0 +1,2 @@
+﻿# LINKED_TO: ../1.10.6/common/dna_data/00_president_joaquin_prieto.txt
+# ORIGINAL_IN_ZIP: archive/source_zip/Codex_Universal_v1.6.2_to_1.11.0_v1.zip::1.7.6/common/dna_data/00_president_joaquin_prieto.txt

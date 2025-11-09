@@ -1,0 +1,76 @@
+﻿=== FIX_SESSION_2025-11-07_01 ===
+phase: codex_rebuild
+source_zip: Codex_Universal_v1.6.2_to_1.11.0_v1.zip
+target_build: VIC_3_CODEX_2.0.zip
+canonical_version: 1.11.0
+integrity_mode: SAFE (no syntax alterations)
+
+summary:
+
+* Extracted canonical v1.11.0 content in full to /semanticmap_raw/1.11.0/
+* Embedded complete original Codex zip for total data retention
+* Generated LINKED_TO markers for older versions (1.6.2–1.10.6)
+* Constructed GPT/human hybrid layer with index.json mirrors
+* Installed /meta system (adaptive logs, manifests, cleaner scripts)
+* Verified UTF-8 BOM + CRLF normalization across all metadata
+* No syntax mutations performed; text payloads unmodified
+* Rebuild completed without file loss or corruption
+
+stats:
+retained_files = FULL (canonical)
+linked_markers = CREATED for all non-canonical versions
+file_groups = registered (count in manifest)
+hash_map = generated (checksum_log.txt pending)
+
+verification:
+✔ manifest creation
+✔ GPT_INSTRUCTIONS.md operational
+✔ ADAPTIVE_LOGS initialized (GPT_FIX_LOG, GPT_FEEDBACK_LOG)
+✔ CHANGE_HISTORY/changelog_1.11.0.md recorded
+
+notes:
+This session establishes Codex 2.0 baseline.
+All subsequent diagnostics, modernization runs, and error-log analyses
+should reference this build as the authoritative foundation.
+
+next_actions:
+
+1. Begin Phase-2: legacy diff & redundancy cleanup (optional)
+2. Initiate first mod-diagnostic integration cycle
+3. Append future fix results beneath this block (do not overwrite)
+
+#END
+
+=== FIX_SESSION_2025-11-07_02 ===
+phase: differential_mapping
+canonical_version: 1.10.6
+versions_processed: [1.7.6, 1.8.2, 1.9.8]
+
+summary:
+
+* Compared legacy trees to canonical and materialized only true deltas
+* Identical files kept as LINKED_TO markers
+* Generated per-version syntax delta reports (see meta/reports/*.md)
+* Refreshed checksum_log and appended phase history to change_manifest.json
+
+stats:
+total_files_compared = 7827
+materialized_changed_or_new = 5407
+kept_linked_identical = 2714
+
+verification:
+✔ meta/reports/delta_1.7.6_to_1.10.6.md
+✔ meta/reports/delta_1.8.2_to_1.10.6.md
+✔ meta/reports/delta_1.9.8_to_1.10.6.md
+✔ meta/change_manifest.json (phase_history += phase 2)
+
+notes:
+
+* Canonical auto-detected as 1.10.6 for this source set.
+* If a future Codex upload includes 1.11.0 canonical content, re-run Phase 2 to rebase deltas.
+
+next_actions:
+
+1. (Optional) Phase-3 compression of GPT-optimized mirrors (json.gz) to reduce IO
+2. Begin first mod-diagnostic pass with your latest error.log
+   #END

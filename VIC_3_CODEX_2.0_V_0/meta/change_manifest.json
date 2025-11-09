@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "created": "2025-11-07T10:21:32Z",
+  "source_zip": "Codex_Universal_v1.6.2_to_1.11.0_v1.zip",
+  "canonical_version": "1.10.6",
+  "stats": {
+    "canonical_files_retained": 2958,
+    "version_markers": 7827,
+    "file_groups": 3136
+  },
+  "structure": {
+    "raw": "1.10.6 + markers",
+    "gpt": "index.json pointers only",
+    "archive_source_zip": true
+  },
+  "notes": "Phase-1 fast rebuild. All originals preserved in embedded ZIP; non-canonical differences can be restored or promoted later."
+}

@@ -1,0 +1,38 @@
+{
+  "version": "2.0",
+  "created": "2025-11-07T10:21:32Z",
+  "source_zip": "Codex_Universal_v1.6.2_to_1.11.0_v1.zip",
+  "canonical_version": "1.10.6",
+  "stats": {
+    "canonical_files_retained": 2958,
+    "version_markers": 7827,
+    "file_groups": 3136
+  },
+  "structure": {
+    "raw": "1.10.6 + markers",
+    "gpt": "index.json pointers only",
+    "archive_source_zip": true
+  },
+  "notes": "Phase-1 fast rebuild. All originals preserved in embedded ZIP; non-canonical differences can be restored or promoted later.",
+  "phase_history": [
+    {
+      "phase": "2",
+      "completed": "2025-11-07T10:32:59Z",
+      "stats": {
+        "versions_processed": [
+          "1.7.6",
+          "1.8.2",
+          "1.9.8"
+        ],
+        "total_files_compared": 7827,
+        "materialized_changed_or_new": 5407,
+        "kept_linked_identical": 2714
+      }
+    }
+  ],
+  "reports": [
+    "meta/reports/delta_1.7.6_to_1.10.6.md",
+    "meta/reports/delta_1.8.2_to_1.10.6.md",
+    "meta/reports/delta_1.9.8_to_1.10.6.md"
+  ]
+}
